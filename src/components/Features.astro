@@ -249,11 +249,9 @@
     // list of id names that can be selected this function below deletes the class that makes it look like its selecyed
 
     idNames.forEach(function removeClass(item) {
-      // eslint-disable-next-line unicorn/prefer-query-selector
       document.getElementById(item).classList.remove("selected");
     });
 
-    // eslint-disable-next-line unicorn/prefer-query-selector
     document.getElementById(id).classList.toggle("selected");
   }
 
