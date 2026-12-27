@@ -11,6 +11,13 @@ interface Release {
 
 const releases: Release[] = [
   {
+    version: "2.1.0",
+    date: null,
+    heading: "What’s new in Salam App 2.1.0",
+    brief:
+      "Pause selected apps during prayer with Iman Shield. Follow live prayer countdowns, choose an Athan reciter for each prayer, explore Tajweed rules in the Quran reader, and download Hadith in the background.",
+  },
+  {
     version: "2.0.7",
     date: "Nov 7, 2026",
     heading: "Introducing Salam App 2.0.7!",
@@ -99,10 +106,12 @@ const releases: Release[] = [
             <h1 class="mb-2 text-4xl font-bold tracking-tight text-white">
               {item.heading}
             </h1>
-            <div class="flex">
-              <p class="mb-3 font-normal text-gray-200">Date : {item.date}</p>
-              <CiDate class="w-5 h-5 ml-2 fill-current text-grey-50" />
-            </div>
+            {item.date && (
+              <div class="flex">
+                <p class="mb-3 font-normal text-gray-200">{item.date}</p>
+                <CiDate class="w-5 h-5 ml-2 fill-current text-grey-50" />
+              </div>
+            )}
             <p class="mb-3 font-normal text-lg text-gray-400">{item.brief}</p>
           </div>
         </a>
