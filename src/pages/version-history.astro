@@ -4,6 +4,13 @@ import Layout from "@layouts/Layout.astro";
 
 const data = [
   {
+    version: "2.1.0",
+    date: null,
+    heading: "What’s new in Salam App 2.1.0",
+    brief:
+      "Choose apps to pause during prayers with Iman Shield, explore Tajweed in the Quran reader, and download Hadith in the background. This update also improves prayer countdowns, watch support, and Glass styling.",
+  },
+  {
     version: "2.0.7",
     date: "Nov 7, 2026",
     heading: "Introducing Salam App 2.0.7!",
@@ -89,19 +96,19 @@ const data = [
       data.map((item) => (
         <div class="flex justify-center relative p-2 mt-8 sm:mt-0 sm:p-5">
           <a
-            href={`release/${item.version}`}
+            href={`/release/${item.version}`}
             class="flex flex-col items-center rounded-lg shadow md:flex-row w-11/12 lg:w-2/3 border-gray-800 bg-gray-900 hover:bg-gray-700"
           >
             <div class="flex flex-col justify-between p-4 leading-normal">
               <h1 class="mb-2 text-4xl font-bold tracking-tight text-white">
                 {item.heading}
               </h1>
-              <div class="flex">
-                <p class="mb-3 font-normaln  text-gray-200">
-                  Date : {item.date}
-                </p>
-                <CiDate class="w-5 h-5 ml-2  fill-current text-grey-50" />
-              </div>
+              {item.date && (
+                <div class="flex">
+                  <p class="mb-3 font-normal text-gray-200">{item.date}</p>
+                  <CiDate class="w-5 h-5 ml-2 fill-current text-grey-50" />
+                </div>
+              )}
               <p class="mb-3 font-normal text-lg text-gray-400">{item.brief}</p>
             </div>
           </a>
