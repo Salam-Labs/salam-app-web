@@ -1,9 +1,9 @@
 import BlogLayout from "../../layouts/BlogLayout.astro";
+import DownloadLinks from "../../components/DownloadLinks.astro";
 
 <BlogLayout 
   title="Salam App Version 2.0.7 🎉🎉"
   metaData="Version 2.0.7 of Salam App, fixing prayer times and reminders around daylight saving clock changes, along with date, Tracker, Islamic Calendar, and countdown corrections."
-  link="https://salam.app/release/2.0.7"
   words="salam,app,version,2.0.7,release"
 >
 
@@ -11,9 +11,7 @@ import BlogLayout from "../../layouts/BlogLayout.astro";
 
 ## Download
 
-- [Google Play Store](https://play.google.com/store/apps/details?id=com.salamlabs.salamapp)
-- [Apple App Store](https://apps.apple.com/app/id1629159763)
-- [Microsoft Store](https://apps.microsoft.com/detail/9n1jc7g1j9wp?gl=CA&hl=en-GB)
+<DownloadLinks />
 
 ## All Platforms
 

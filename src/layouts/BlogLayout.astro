@@ -1,73 +1,70 @@
 ---
-// Import the NavBar component
 import { NavBar } from "../solid/Navbar.jsx";
+import SpeedInsights from "@vercel/speed-insights/astro";
 import "../styles/global.css";
+
+interface Props {
+  title: string;
+  metaData?: string;
+  metaImage?: string;
+  link?: string;
+  words?: string;
+}
+
+const {
+  title,
+  metaData = "Default description",
+  metaImage = "https://salam.app/image.png",
+  link,
+  words = "salam,app",
+} = Astro.props;
+
+const canonicalUrl =
+  link ??
+  new URL(
+    Astro.url.pathname.replace(/\/$/, ""),
+    Astro.site ?? "https://salam.app",
+  ).toString();
 ---
 
+<!doctype html>
 <html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta content="width=device-width" name="viewport" />
-    <link href="/favicon.ico" rel="icon" type="image/svg+xml" />
+    <meta content={Astro.generator} name="generator" />
+    <link href="/favicon.ico" rel="icon" type="image/x-icon" />
 
-    <title>{Astro.props.title}</title>
+    <title>{title}</title>
 
-    <meta
-      name="description"
-      content={Astro.props.metaData || "Default description"}
-    />
+    <meta name="description" content={metaData} />
+    <meta name="keywords" content={words} />
 
-    <meta property="og:url" content={Astro.props.link || "https://salam.app"} />
+    <meta property="og:url" content={canonicalUrl} />
     <meta property="og:type" content="website" />
-    <meta property="og:title" content={Astro.props.title} />
-    <meta
-      property="og:description"
-      content={Astro.props.metaData || "Default description"}
-    />
-    <meta
-      property="og:image"
-      content={Astro.props.metaImage || "https://salam.app/image.png"}
-    />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={metaData} />
+    <meta property="og:image" content={metaImage} />
 
     <meta name="twitter:card" content="summary_large_image" />
     <meta property="twitter:domain" content="salam.app" />
-    <meta
-      property="twitter:url"
-      content={Astro.props.link || "https://salam.app"}
-    />
-    <meta name="twitter:title" content={Astro.props.title} />
-    <meta
-      name="twitter:description"
-      content={Astro.props.metaData || "Default description"}
-    />
-    <meta
-      name="twitter:image"
-      content={Astro.props.metaImage || "https://salam.app/image.png"}
-    />
-    <meta name="keywords" content={Astro.props.words || "salam,app"} />
-
-    <style is:global>
-      @import "../styles/global.css";
-    </style>
+    <meta property="twitter:url" content={canonicalUrl} />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={metaData} />
+    <meta name="twitter:image" content={metaImage} />
+    <SpeedInsights />
   </head>
   <body class="bg-smoke-400">
     <NavBar client:load />
 
     <div class="w-full flex justify-center">
-      <div
-        class="prose lg:prose-base sm:prose-xl xl:prose-2xl prose-blockquote:font-serif prose-a:text-lime-300 prose-a:underline align-middle prose-invert p-5 pt-16 sm:p-20"
-      >
-        <div
-          class="prose-img:rounded-2xl sm:prose-img:w-1/2 sm:prose-img:mx-auto prose-h1:text-aquamarine-500 prose-h2:text-aquamarine-300"
-        >
+      <div class="prose lg:prose-base sm:prose-xl xl:prose-2xl prose-blockquote:font-serif prose-a:text-lime-300 prose-a:underline align-middle prose-invert p-5 pt-16 sm:p-20">
+        <div class="prose-img:rounded-2xl sm:prose-img:w-1/2 sm:prose-img:mx-auto prose-h1:text-aquamarine-500 prose-h2:text-aquamarine-300">
           <div
             class="bg-aquamarine-600 rounded-r-full h-1 left-0 w-0 fixed top-0 z-50"
             id="progressBar"
-          >
-          </div>
-          <>
-            <slot />
-          </>
+          ></div>
+          <slot />
         </div>
       </div>
     </div>
@@ -75,14 +72,16 @@ import "../styles/global.css";
 
   <script>
     window.addEventListener("scroll", function () {
-      var winScroll =
+      const winScroll =
         document.body.scrollTop || document.documentElement.scrollTop;
-      var height =
+      const height =
         document.documentElement.scrollHeight -
         document.documentElement.clientHeight;
-      var scrolled = (winScroll / height) * 100;
+      const progressBar = document.getElementById("progressBar");
 
-      document.getElementById("progressBar").style.width = scrolled + "%";
+      if (!progressBar) return;
+
+      progressBar.style.width = `${(winScroll / height) * 100}%`;
     });
   </script>
 </html>

@@ -2,7 +2,14 @@
 import CiDate from "~icons/fontisto/date";
 import Layout from "@layouts/Layout.astro";
 
-const data = [
+interface Release {
+  version: string;
+  date: string;
+  heading: string;
+  brief: string;
+}
+
+const releases: Release[] = [
   {
     version: "2.0.7",
     date: "Nov 7, 2026",
@@ -10,15 +17,14 @@ const data = [
     brief:
       "This release fixes prayer time calculations and reminder scheduling around daylight saving clock changes, along with date, Prayer Tracker, Islamic Calendar, and countdown corrections.",
   },
-{
+  {
     version: "2.0.6",
     date: "Sep 5, 2026",
     heading: "Introducing Salam App 2.0.6!",
     brief:
       "This release improves the reliability of Quran reading and audio, prayer times, location, reminders, backups, onboarding, and everyday app performance.",
   },
-
-    {
+  {
     version: "2.0.0",
     date: "Jun 30, 2026",
     heading: "Introducing Salam App 2.0.0!",
@@ -39,7 +45,6 @@ const data = [
     brief:
       "This update brings many exciting features, including Cloud backup and the Reminder Swipe Module.",
   },
-
   {
     version: "1.2.0",
     date: "Jun 15, 2023",
@@ -54,7 +59,6 @@ const data = [
     brief:
       "Adding a variety of reminders to help you stay consistent with your ibadah. Some bugs were also fixed.",
   },
-
   {
     version: "1.1.0",
     date: "Jan 20, 2023",
@@ -74,7 +78,7 @@ const data = [
     date: "Aug 14, 2022",
     heading: "Salam App v1 released on both playstore and appstore",
     brief: "May Allah (swt) help us maintain the app.",
-  }
+  },
 ];
 ---
 
@@ -85,28 +89,24 @@ const data = [
   words="salam,app,help,artciles,blog"
 >
   <div class="pt-10">
-    {
-      data.map((item) => (
-        <div class="flex justify-center relative p-2 mt-8 sm:mt-0 sm:p-5">
-          <a
-            href={`release/${item.version}`}
-            class="flex flex-col items-center rounded-lg shadow md:flex-row w-11/12 lg:w-2/3 border-gray-800 bg-gray-900 hover:bg-gray-700"
-          >
-            <div class="flex flex-col justify-between p-4 leading-normal">
-              <h1 class="mb-2 text-4xl font-bold tracking-tight text-white">
-                {item.heading}
-              </h1>
-              <div class="flex">
-                <p class="mb-3 font-normaln  text-gray-200">
-                  Date : {item.date}
-                </p>
-                <CiDate class="w-5 h-5 ml-2  fill-current text-grey-50" />
-              </div>
-              <p class="mb-3 font-normal text-lg text-gray-400">{item.brief}</p>
+    {releases.map((item) => (
+      <div class="flex justify-center relative p-2 mt-8 sm:mt-0 sm:p-5">
+        <a
+          href={`/release/${item.version}`}
+          class="flex flex-col items-center rounded-lg shadow md:flex-row w-11/12 lg:w-2/3 border-gray-800 bg-gray-900 hover:bg-gray-700"
+        >
+          <div class="flex flex-col justify-between p-4 leading-normal">
+            <h1 class="mb-2 text-4xl font-bold tracking-tight text-white">
+              {item.heading}
+            </h1>
+            <div class="flex">
+              <p class="mb-3 font-normal text-gray-200">Date : {item.date}</p>
+              <CiDate class="w-5 h-5 ml-2 fill-current text-grey-50" />
             </div>
-          </a>
-        </div>
-      ))
-    }
+            <p class="mb-3 font-normal text-lg text-gray-400">{item.brief}</p>
+          </div>
+        </a>
+      </div>
+    ))}
   </div>
 </Layout>

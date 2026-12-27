@@ -1,0 +1,30 @@
+---
+import {
+  downloadLinkSlugs,
+  downloadLinks,
+  type DownloadLinkSlug,
+} from "@data/download-links";
+
+interface Props {
+  slugs?: DownloadLinkSlug[] | DownloadLinkSlug;
+  stores?: DownloadLinkSlug[] | DownloadLinkSlug;
+  class?: string;
+}
+
+const { slugs, stores, class: className } = Astro.props;
+
+const requested = slugs ?? stores ?? downloadLinkSlugs;
+const selectedSlugs = Array.isArray(requested) ? requested : [requested];
+
+const links = selectedSlugs.map((slug) => downloadLinks[slug]).filter(Boolean);
+---
+
+<ul class={className}>
+  {links.map((link) => (
+    <li>
+      <a href={link.href} target="_blank" rel="noopener noreferrer">
+        {link.name}
+      </a>
+    </li>
+  ))}
+</ul>

@@ -1,0 +1,6 @@
+allowBuilds:
+  dprint: false
+  esbuild: false
+  sharp: false
+minimumReleaseAgeExclude:
+  - "@iconify/json@2.2.554"

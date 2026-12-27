@@ -6,12 +6,26 @@ import "../styles/global.css";
 
 export interface Props {
   title: string;
-  brief: string; // Add this lin
-  url: string; // Add this line
-  words: string; // Add this line
+  brief?: string;
+  url?: string;
+  words?: string;
+  image?: string;
 }
 
-const { title, brief, url, words } = Astro.props;
+const {
+  title,
+  brief = "Salam App is an advertisement-free and privacy-focused Islamic app that offers all the features a Muslim needs without compromises, for free!",
+  url,
+  words = "salam,app,islamic,prayer,app",
+  image = "https://salam.app/image.png",
+} = Astro.props;
+
+const canonicalUrl =
+  url ??
+  new URL(
+    Astro.url.pathname.replace(/\/$/, ""),
+    Astro.site ?? "https://salam.app",
+  ).toString();
 ---
 
 <!doctype html>
@@ -20,9 +34,7 @@ const { title, brief, url, words } = Astro.props;
     <meta charset="utf-8" />
     <meta content="width=device-width" name="viewport" />
     <meta content={Astro.generator} name="generator" />
-    <!-- <link rel="icon" href="/favicon.ico" /> -->
-    <link href="/favicon.ico" rel="icon" type="image/svg+xml" />
-    <!-- <link href="/favicon.png" rel="icon" type="image/svg+xml" /> -->
+    <link href="/favicon.ico" rel="icon" type="image/x-icon" />
 
     <title>{title}</title>
 
@@ -30,34 +42,31 @@ const { title, brief, url, words } = Astro.props;
     <meta name="keywords" content={words} />
     <meta name="description" content={brief} />
 
-    <!--content=""-->
-    <!-- Normal Meta Tags -->
-    <meta property="og:url" content={url} />
+    <!-- Open Graph Meta Tags -->
+    <meta property="og:url" content={canonicalUrl} />
     <meta property="og:type" content="website" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={brief} />
-    <meta property="og:image" content="https://salam.app/image.png" />
+    <meta property="og:image" content={image} />
 
     <!-- Twitter Meta Tags -->
     <meta name="twitter:card" content="summary_large_image" />
     <meta property="twitter:domain" content="salam.app" />
-    <meta property="twitter:url" content={url} />
+    <meta property="twitter:url" content={canonicalUrl} />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={brief} />
-    <meta name="twitter:image" content="https://salam.app/image.png" />
+    <meta name="twitter:image" content={image} />
     <SpeedInsights />
-    <!-- HTML Meta Tags -->
-    <style is:global>
-      @import "../styles/global.css";
-      body {
-        background-color: #21252f !important;
-      }
-    </style>
   </head>
   <body class="bg-smoke-400">
     <NavBar client:load />
     <div class="h-screen flex absolute align-middle">
-      <img class="fixed z-[-1000] h-5/6 opacity-5" src="/icon.svg" />
+      <img
+        class="fixed z-[-1000] h-5/6 opacity-5"
+        src="/icon.svg"
+        alt=""
+        aria-hidden="true"
+      />
     </div>
     <slot />
     <Footer />

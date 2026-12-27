@@ -1,12 +1,17 @@
 ---
+interface Props {
+  title: string;
+  image: string;
+  brief: string;
+  link: string;
+}
+
 const { title, image, brief, link } = Astro.props;
 ---
 
-<div
-  class="max-w-[320px] border-2 border-aquamarine-500 rounded-lg shadow-sm shadow-aquamarine-500 hover:shadow-md hover:shadow-aquamarine-600 bg-gray-800 hover:bg-smoke-500 m-4 transform translate-y-0 hover:-translate-y-5 transition-all duration-300"
->
+<div class="max-w-[320px] border-2 border-aquamarine-500 rounded-lg shadow-sm shadow-aquamarine-500 hover:shadow-md hover:shadow-aquamarine-600 bg-gray-800 hover:bg-smoke-500 m-4 transform translate-y-0 hover:-translate-y-5 transition-all duration-300">
   <a href={link}>
-    <div class="">
+    <div>
       <img
         class="rounded-t-lg h-[180px] w-[320px]"
         src={image}
@@ -15,9 +20,7 @@ const { title, image, brief, link } = Astro.props;
       />
     </div>
     <div class="px-3 py-2 text-center">
-      <h5 class="mb-2 text-2xl font-bold tracking-tight text-white">
-        {title}
-      </h5>
+      <h5 class="mb-2 text-2xl font-bold tracking-tight text-white">{title}</h5>
       <p class="mb-3 font-normal text-gray-400">{brief}</p>
     </div>
   </a>
