@@ -1,3 +1,4 @@
-.prettierrc.js
-pnpm-lock.yaml
+.astro
 .vercel
+pnpm-lock.yaml
+README.md

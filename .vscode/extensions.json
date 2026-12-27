@@ -1,8 +1,4 @@
 {
-  "recommendations": [
-    "astro-build.astro-vscode",
-    "dprint.dprint",
-    "dbaeumer.vscode-eslint"
-  ],
+  "recommendations": ["astro-build.astro-vscode", "dbaeumer.vscode-eslint"],
   "unwantedRecommendations": []
 }

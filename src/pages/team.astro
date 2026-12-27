@@ -378,6 +378,15 @@ const developers = [
     ],
   },
 ];
+
+const filters = [
+  { id: "All", label: "ALL" },
+  { id: "App", label: "APP" },
+  { id: "Web", label: "WEB" },
+  { id: "GFX", label: "GFX" },
+  { id: "Writer", label: "TEXT" },
+  { id: "Quality", label: "QA" },
+];
 ---
 
 <Layout
@@ -388,157 +397,128 @@ const developers = [
 >
   <section class="text-white body-font sm:px-10 relative">
     <div class="flex justify-center">
-      <div
-        class="my-4 flex flex-wrap justify-center space-x-6 p-2 w-4/6 sm:w-full"
-      >
-        <button
-          id="All"
-          class="p-1 hover:text-aquamarine font-semibold underline-offset-4"
-          onclick="showDevelopers('All')"
-          >ALL
-        </button>
-        <div>/</div>
-        <button
-          id="App"
-          class="p-1 hover:text-aquamarine font-semibold underline-offset-4"
-          onclick="showDevelopers('App')"
-          >APP
-        </button>
-        <div>/</div>
-        <button
-          id="Web"
-          class="p-1 hover:text-aquamarine font-semibold underline-offset-4"
-          onclick="showDevelopers('Web')"
-          >WEB
-        </button>
-        <div>/</div>
-        <button
-          id="GFX"
-          class="p-1 hover:text-aquamarine font-semibold underline-offset-4"
-          onclick="showDevelopers('GFX')"
-          >GFX
-        </button>
-        <div>/</div>
-        <button
-          id="Writer"
-          class="p-1 hover:text-aquamarine font-semibold underline-offset-4"
-          onclick="showDevelopers('Writer')"
-          >TEXT
-        </button>
-        <div>/</div>
-        <button
-          id="Quality"
-          class="p-1 hover:text-aquamarine font-semibold underline-offset-4"
-          onclick="showDevelopers('Quality')"
-          >QA
-        </button>
+      <div class="my-4 flex flex-wrap justify-center items-center space-x-6 p-2 w-4/6 sm:w-full">
+        {filters.map((filter, index) => (
+          <>
+            {index > 0 && <div aria-hidden="true">/</div>}
+            <button
+              type="button"
+              id={filter.id}
+              data-filter={filter.id}
+              class="p-1 hover:text-aquamarine font-semibold underline-offset-4 cursor-pointer"
+            >
+              {filter.label}
+            </button>
+          </>
+        ))}
       </div>
     </div>
 
     <div class="flex flex-wrap justify-center m-4 p-5">
-      {
-        developers.map((developer) => (
-          <div
-            position={developer.position}
-            id="developer-card"
-            class="p-4 lg:w-1/4 md:w-1/2"
-            aria-label={developer.name}
-          >
-            <div class="h-full flex flex-col items-center text-center">
-              <img
-                src={developer.image}
-                class="mx-auto h-40 w-40 rounded-full xl:w-56 xl:h-56"
-                alt={`${developer.name}'s profile picture`}
-              />
-              <div class="w-full mt-10">
-                <h2 class="title-font font-medium text-lg text-white">
-                  {developer.name}
-                </h2>
+      {developers.map((developer) => (
+        <div
+          data-position={developer.position}
+          class="developer-card p-4 lg:w-1/4 md:w-1/2"
+          aria-label={developer.name}
+        >
+          <div class="h-full flex flex-col items-center text-center">
+            <img
+              src={developer.image}
+              class="mx-auto h-40 w-40 rounded-full xl:w-56 xl:h-56"
+              alt={`${developer.name}'s profile picture`}
+            />
+            <div class="w-full mt-10">
+              <h2 class="title-font font-medium text-lg text-white">
+                {developer.name}
+              </h2>
 
-                <div
-                  class={`flex w-${
-                    developer.flags.length === 2
-                      ? "[70px] flex justify-center"
-                      : "[35px]"
-                  } mx-auto `}
-                  aria-label="Developer's flags"
-                >
-                  {developer.flags.map((flag) => (
-                    <img
-                      src={flag.src}
-                      class="h-[25px] w-[35px] mx-1 m-2"
-                      alt={flag.alt}
-                    />
-                  ))}
-                </div>
+              <div
+                class={`flex mx-auto ${
+                  developer.flags.length === 2
+                    ? "w-[70px] justify-center"
+                    : "w-[35px]"
+                }`}
+                aria-label="Developer's flags"
+              >
+                {developer.flags.map((flag) => (
+                  <img
+                    src={flag.src}
+                    class="h-[25px] w-[35px] mx-1 m-2"
+                    alt={flag.alt}
+                  />
+                ))}
+              </div>
 
-                <h3 class="text-gray-400 mb-3">{developer.position}</h3>
-                <p class="mb-4">{developer.bio}</p>
-                <span class="inline-flex">
-                  {developer.links.map((link) => (
+              <h3 class="text-gray-400 mb-3">{developer.position}</h3>
+              <p class="mb-4">{developer.bio}</p>
+              <span class="inline-flex">
+                {developer.links.map((link) => {
+                  const [platform, href] = Object.entries(link)[0] ?? [];
+                  return (
                     <a
-                      key={Object.values(link)[0]}
-                      class="text-white p-3"
+                      class="text-white p-3 hover:text-aquamarine transition-colors"
                       target="_blank"
-                      href={Object.values(link)[0]}
-                      aria-label={`Link to ${Object.keys(link)[0]}`}
+                      rel="noopener noreferrer"
+                      href={href}
+                      aria-label={`Link to ${platform}`}
                     >
-                      {Object.keys(link)[0] === "github" ? (
+                      {platform === "github" ? (
                         <CiGithub alt="GitHub logo" class="w-6 h-6" />
-                      ) : Object.keys(link)[0] === "discord" ? (
+                      ) : platform === "discord" ? (
                         <CiDiscord alt="Discord logo" class="w-6 h-6" />
-                      ) : Object.keys(link)[0] === "website" ? (
+                      ) : platform === "website" ? (
                         <CiWebsite alt="Website logo" class="w-6 h-6" />
-                      ) : Object.keys(link)[0] === "mail" ? (
-                        <CiMail alt="Website logo" class="w-6 h-6" />
+                      ) : platform === "mail" ? (
+                        <CiMail alt="Email logo" class="w-6 h-6" />
                       ) : null}
                     </a>
-                  ))}
-                </span>
-              </div>
+                  );
+                })}
+              </span>
             </div>
           </div>
-        ))
-      }
+        </div>
+      ))}
     </div>
   </section>
 
   <style>
     html {
       scroll-behavior: smooth;
-      /* overflow-x: hidden; */
     }
   </style>
 
-  <script is:inline>
-    const array = ["All", "App", "Web", "GFX", "Writer", "Quality"];
+  <script>
+    const filterButtons =
+      document.querySelectorAll<HTMLButtonElement>("[data-filter]");
+    const cards = document.querySelectorAll<HTMLElement>(".developer-card");
 
-    function underline(position) {
-      array.forEach((element) => {
-        const selectedElement = document.getElementById(element);
-        selectedElement.classList.remove("underline");
-        selectedElement.classList.remove("text-aquamarine");
+    function showDevelopers(position: string) {
+      filterButtons.forEach((button) => {
+        const isSelected = button.getAttribute("data-filter") === position;
+        button.classList.toggle("underline", isSelected);
+        button.classList.toggle("text-aquamarine", isSelected);
+        button.setAttribute("aria-pressed", isSelected ? "true" : "false");
       });
-      const selectedElement = document.getElementById(position);
-      selectedElement.classList.add("underline");
-      selectedElement.classList.add("text-aquamarine");
-    }
-
-    function showDevelopers(position) {
-      underline(position);
-
-      const cards = document.querySelectorAll("#developer-card");
 
       cards.forEach((card) => {
-        const cardPosition = card.getAttribute("position");
-
-        card.style.display =
+        const cardPosition = card.getAttribute("data-position");
+        const isVisible =
           position === "All" ||
-          (cardPosition && cardPosition.includes(position))
-            ? "block"
-            : "none";
+          Boolean(cardPosition && cardPosition.includes(position));
+
+        card.style.display = isVisible ? "block" : "none";
       });
     }
+
+    filterButtons.forEach((button) => {
+      button.addEventListener("click", () => {
+        const position = button.getAttribute("data-filter");
+        if (position) {
+          showDevelopers(position);
+        }
+      });
+    });
 
     showDevelopers("All");
   </script>

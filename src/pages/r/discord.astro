@@ -1,8 +1,3 @@
-<div class="h-screen w-screen bg-smoke-400"></div>
-
-<script is:inline>
-  function getMobileOperatingSystem() {
-    window.location.replace("https://discord.com/invite/bKqvBtD");
-  }
-  getMobileOperatingSystem();
-</script>
+---
+return Astro.redirect("https://discord.com/invite/bKqvBtD", 302);
+---

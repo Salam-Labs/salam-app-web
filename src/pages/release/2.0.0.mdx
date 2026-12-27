@@ -1,9 +1,9 @@
 import BlogLayout from "../../layouts/BlogLayout.astro";
+import DownloadLinks from "../../components/DownloadLinks.astro";
 
 <BlogLayout 
   title="Salam App Version 2.0.0 🎉🎉"
   metaData="Version 2.0.0 of Salam App, Introducing support for desktop."
-  link="https://salam.app/release/2.0.0"
   words="salam,app,version,2.0.0,release"
 >
 
@@ -11,9 +11,7 @@ import BlogLayout from "../../layouts/BlogLayout.astro";
 
 ## Download
 
-- [Google Play Store](https://play.google.com/store/apps/details?id=com.salamlabs.salamapp)
-- [Apple App Store](https://apps.apple.com/app/id1629159763?platform=iphone)
-- [Microsoft Store](https://apps.microsoft.com/detail/9n1jc7g1j9wp?hl=en-GB&gl=CA)
+<DownloadLinks />
 
 ## All Platforms
 

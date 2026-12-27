@@ -1,21 +1,23 @@
+---
+import { downloadLinks } from "@data/download-links";
+
+const playStoreUrl = downloadLinks["google-play"].href;
+const appStoreUrl = downloadLinks["app-store"].href;
+---
+
 <div class="h-screen w-screen bg-smoke-400"></div>
 
-<script is:inline>
+<script is:inline define:vars={{ playStoreUrl, appStoreUrl }}>
   function getMobileOperatingSystem() {
-    var userAgent = navigator.userAgent || navigator.vendor || window.opera;
+    const userAgent = navigator.userAgent || navigator.vendor || window.opera;
 
     if (/android/i.test(userAgent)) {
-      window.location.replace(
-        "https://play.google.com/store/apps/details?id=com.salamlabs.salamapp",
-      );
+      window.location.replace(playStoreUrl);
       return 0;
     }
 
-    // iOS detection from: http://stackoverflow.com/a/9039885/177710
-    else if (/iPad|iPhone|iPod/.test(userAgent) && !window.MSStream) {
-      window.location.replace(
-        "https://apps.apple.com/app/id1629159763?platform=iphone",
-      );
+    if (/iPad|iPhone|iPod/.test(userAgent) && !window.MSStream) {
+      window.location.replace(appStoreUrl);
       return 0;
     }
 
